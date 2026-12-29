@@ -1,0 +1,13 @@
+{
+  "title": "Rule-based overtaking and collision avoidance for opponents in racing games: game, data, and scripts",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    { "name": "Pinandito, Aryo", "affiliation": "Universitas Brawijaya" },
+    { "name": "Akbar, Muhammad Aminul", "affiliation": "Universitas Brawijaya" },
+    { "name": "Hanggara, Buce Trias", "affiliation": "Universitas Brawijaya" }
+  ],
+  "keywords": [ "racing games", "non-player characters", "overtaking", "collision avoidance" ],
+  "description": "<p>Unity project with source code, Windows game build, results of 8,024 simulated races, and Python scripts for a study of three avoidance rules for racing game opponents that drive only through steering, throttle, and brake. One script recomputes the tables of the paper; another repeats the races and compares them with the published results. No human player took part. Circuit centre lines (c) OpenStreetMap contributors, Open Database License (ODbL) 1.0. Other third-party material is listed in README.md.</p>"
+}

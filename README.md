@@ -2,7 +2,8 @@
 
 This package contains the Unity project with the source code, the Windows game built from it, the results of 8,024 simulated races, and the scripts for the paper
 "Rule-Based Overtaking and Collision Avoidance for Opponents in Racing Games".
-DOI of this package: 10.5281/zenodo.25768946. Copy on GitHub: https://github.com/ameenul/racing-npc-overtaking. License of the data and scripts: CC BY 4.0, except the third-party material listed below.
+Authors: Aryo Pinandito, Muhammad Aminul Akbar, and Buce Trias Hanggara (Universitas Brawijaya).
+Source: https://github.com/ameenul/racing-npc-overtaking. Every release is archived on Zenodo with a DOI. License of the data and scripts: CC BY 4.0, except the third-party material listed below.
 No human player took part. No AI tool is needed to repeat the study.
 
 ## Repeat the study
@@ -65,7 +66,7 @@ The files use the working names from development.
 - `Hasil/*_ukuran.csv`: one row per race. `urutan1`, `urutan1_satuan`, `urutan1_fuzzyasli`: Tables II to IV. `acak1`: large variation. `kecil1`: small variation.
 - `Hasil/kurva_c.csv`: relation between c and lap time, used by `kecil.py`.
 - `Skrip/`: scripts that run and measure the races.
-- `raw_*.zip` (separate downloads, only if listed on the Zenodo page; `rerun.py` recreates them): position, speed, and c of every car during every race (`ticks.csv`), events (`events.csv`), and settings (`info.txt`).
+- Raw recordings are not included (2 GB); `rerun.py` recreates them in `Data/`: position, speed, and c of every car during every race (`ticks.csv`), events (`events.csv`), and settings (`info.txt`).
 
 Columns: `versi` version, `mode` driving mode, `sirkuit` circuit, `run` repetition, `senggol` contacts, `keras` hard contacts (50 km/h or more),
 `respawn` cars returned to the track, `salip` overtakes of a slower car, `bersih` overtakes without contact within 5 s, `setara` overtakes between cars of the same level,
