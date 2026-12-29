@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Experiment.unity
+    guid: 563125b84401d724898df95cbff625b6
+  - enabled: 1
+    path: Assets/Circuits/Sachsenring.unity
+    guid: 3f3161e78fa21504aa9eee5aeea7f94a
+  - enabled: 1
+    path: Assets/Circuits/Mugello.unity
+    guid: ef741308904274f46b6b0d59381df901
+  - enabled: 1
+    path: Assets/Circuits/Mandalika.unity
+    guid: d1adf488d4294d64286faed543408053
+  - enabled: 1
+    path: Assets/Circuits/Jerez.unity
+    guid: 61ba6cfac9aee6849b607c1774d9f6f0
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

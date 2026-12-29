@@ -4,7 +4,7 @@ python Skrip/rerun.py quick    30 races (about 2 minutes)
 python Skrip/rerun.py main     2,904 races, 11 starting orders, Tables II to IV (about 2 hours on 16 threads)
 python Skrip/rerun.py large    2,560 races, large variation of pace, Table V (about 2 hours)
 python Skrip/rerun.py small    2,560 races, small variation of pace, Table V (about 1.5 hours)
-Option: --parallel N (races at the same time). Finished races are skipped, so an interrupted run can be continued.
+Options: --game PATH (test another build, for example Unity_Project/Build/Menu.exe; its races go to Data/build_*), --parallel N (races at the same time). Finished races are skipped, so an interrupted run can be continued.
 New races are written to Data/rerun_*; the published files are never changed."""
 import argparse, csv, os, sys
 import jalankan, urutan, acak, kecil
@@ -20,16 +20,18 @@ def terbit():
             jenis = "main" if f.startswith("urutan1") else f; T[jenis, r.get("urutan") or "", r["versi"], r["mode"], r["sirkuit"], r["run"]] = tuple(int(r[u]) for u in UKURAN)
     return T
 def kunci(d):
-    p = os.path.relpath(d, A + "/Data").replace("\\", "/").split("/"); j = p[0].replace("rerun_", ""); return (j, p[1] if j == "main" else "", *p[-4:])
+    p = os.path.relpath(d, A + "/Data").replace("\\", "/").split("/"); j = p[0].replace("rerun_", "").replace("build_", ""); return (j, p[1] if j == "main" else "", *p[-4:])
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("what", choices=["quick", "main", "large", "small"], nargs="?", default="quick")
-    p.add_argument("--parallel", type=int, default=max(1, min(11, (os.cpu_count() or 4) - 3))); o = p.parse_args(); V2 = ["tanpaJaga", "usulan"]; t = []
-    if o.what == "main": t = list(urutan.tugas("rerun_main", [1, 2, 3], SEMUA))
-    if o.what == "large": t = list(acak.tugas("rerun_acak1", range(101, 261), V2))
-    if o.what == "small": t = list(kecil.tugas("rerun_kecil1", range(301, 461), V2))
+    p.add_argument("--parallel", type=int, default=max(1, min(11, (os.cpu_count() or 4) - 3))); p.add_argument("--game"); o = p.parse_args(); N = "rerun"
+    if o.game: N = "build"; jalankan.GAME = os.path.abspath(o.game); os.path.isfile(o.game) or sys.exit("No such game: " + o.game)
+    V2 = ["tanpaJaga", "usulan"]; t = []
+    if o.what == "main": t = list(urutan.tugas(N + "_main", [1, 2, 3], SEMUA))
+    if o.what == "large": t = list(acak.tugas(N + "_acak1", range(101, 261), V2))
+    if o.what == "small": t = list(kecil.tugas(N + "_kecil1", range(301, 461), V2))
     if o.what == "quick":
-        t = [x for x in urutan.tugas("rerun_main", [1], SEMUA, ["332211"]) if "/Jerez/" in x[0]]
-        t += [x for x in acak.tugas("rerun_acak1", [101], V2) if "/Mugello/" in x[0]] + [x for x in kecil.tugas("rerun_kecil1", [301], V2) if "/Mandalika/" in x[0]]
+        t = [x for x in urutan.tugas(N + "_main", [1], SEMUA, ["332211"]) if "/Jerez/" in x[0]]
+        t += [x for x in acak.tugas(N + "_acak1", [101], V2) if "/Mugello/" in x[0]] + [x for x in kecil.tugas(N + "_kecil1", [301], V2) if "/Mandalika/" in x[0]]
     h = jalankan.main(t, o.parallel)
     if h.get("gagal"): sys.exit(f"{h['gagal']} races failed. Run the same command again to repeat only those.")
     with ProcessPoolExecutor(o.parallel) as ex: R = list(ex.map(ukur, [d for d, _ in t], chunksize=2))

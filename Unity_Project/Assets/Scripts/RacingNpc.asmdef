@@ -1,0 +1,6 @@
+{
+    "name": "RacingNpc",
+    "rootNamespace": "RacingNpc",
+    "references": [ "Unity.InputSystem", "Unity.Splines", "Unity.Mathematics", "UnityEngine.UI" ],
+    "autoReferenced": true
+}

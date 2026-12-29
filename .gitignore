@@ -1,2 +1,13 @@
 __pycache__/
-Data/
+/Data/
+Library/
+Logs/
+Temp/
+obj/
+UserSettings/
+Unity_Project/Build/
+Unity_Project/Results/
+*.csproj
+*.sln
+*.slnx
+.vsconfig

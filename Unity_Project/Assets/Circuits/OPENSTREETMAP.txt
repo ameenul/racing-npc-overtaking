@@ -1,0 +1,3 @@
+Circuit centre lines (x = east, y = north, metres, race direction) from OpenStreetMap.
+Data (c) OpenStreetMap contributors, available under the Open Database License (ODbL 1.0): https://www.openstreetmap.org/copyright
+Credit OpenStreetMap wherever these layouts are shown. Circuit names may be trademarks of their owners.

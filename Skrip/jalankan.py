@@ -1,14 +1,14 @@
 """python jalankan.py NAMA [--run 1 2 3] [--versi ...]  Balapan tingkat: 2 Easy di depan, 2 Medium, 2 Hard di belakang, tanpa DDA. Yang sudah lengkap dilewati."""
 import argparse, itertools, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
-A = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); SIRKUIT = ["Sachsenring", "Mugello", "Mandalika", "Jerez"]; MODE = {"Arcade": 0, "ArcadePro": 5}
+A = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); SIRKUIT = ["Sachsenring", "Mugello", "Mandalika", "Jerez"]; MODE = {"Arcade": 0, "ArcadePro": 5}; GAME = A + "/Game/Menu.exe"
 VERSI = ["dasar", "dasar2", "dasar5", "dasar6", "fuzzy", "tanpaJaga", "usulan", "mengalah", "lebar", "garis"]
 def main(tugas, paralel=10):
     def satu(x):
         d, arg = x
         if os.path.exists(d + "/info.txt"): return "ada"
         os.makedirs(d, exist_ok=True); log = d + "/log.txt"
-        try: subprocess.run([A + "/Game/Menu.exe", "-simulasi", "-keluar", d, *arg, "-batchmode", "-nographics", "-logFile", log], timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try: subprocess.run([GAME, "-simulasi", "-keluar", d, *arg, "-batchmode", "-nographics", "-logFile", log], timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except subprocess.TimeoutExpired: pass
         isi = open(log, encoding="utf-8", errors="ignore").read() if os.path.exists(log) else "Exception"
         if not os.path.exists(d + "/info.txt") or "Exception" in isi: print("GAGAL", d, flush=True); return "gagal"
