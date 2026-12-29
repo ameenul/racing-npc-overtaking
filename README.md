@@ -11,8 +11,9 @@ Requirements: Windows 10 or 11 (64 bit), Python 3.10 or newer, and numpy (`pytho
 
 | Command (run in this folder) | What it does | Time on a 16-thread PC |
 |---|---|---|
-| `RUN_QUICK_TEST.bat` (double click) | the next two commands | 2 minutes |
+| `RUN_QUICK_TEST.bat` (double click) | `check_tables.py` and `rerun.py quick` | 2 minutes |
 | `python Skrip/check_tables.py` | computes Tables II to V from `Hasil` and compares them with the printed numbers | seconds |
+| `python Skrip/check_tests.py` | computes the additional tests (Shapiro-Wilk, Friedman, Wilcoxon) and the values of Fig. 2 and compares them with the printed numbers; needs scipy (`python -m pip install scipy`) | seconds |
 | `python Skrip/rerun.py quick` | repeats 30 races and compares each with the published race | 1 to 2 minutes |
 | `python Skrip/rerun.py quick --game Unity_Project/Build/Menu.exe` | the same 30 races with a game you built yourself | 1 to 2 minutes |
 | `python Skrip/rerun.py main` | repeats the 2,904 races of Tables II to IV | about 2 hours |
@@ -22,6 +23,8 @@ Requirements: Windows 10 or 11 (64 bit), Python 3.10 or newer, and numpy (`pytho
 An interrupted run continues when the same command is started again. Use `--parallel 4` on a slower PC.
 On the PC of the authors, 30 of 30 repeated races were identical to the published ones. Other PCs were not tested;
 a different processor may cause small numerical differences.
+
+Version 1.0.1 adds `check_tests.py`. The game, the project, and the data are the same as in version 1.0.0.
 
 ## Open the project in Unity
 Requirements: Unity 6000.3.9f1 with Windows Build Support. The first import takes several minutes.
